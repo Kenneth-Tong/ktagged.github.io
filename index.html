@@ -1,14 +1,321 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Professional Photography</title><meta name="description" content="Headshots, portraits, groups, events and graduation photography."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="index.html" data-name>Your Name Photography</a><button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="collections.html">Collections</a></li><li><a href="bookings.html">Bookings</a></li></ul></nav></div></header>
-<main id="main">
-<section class="hero"><div class="wrap">
-<h1>Photos that feel like you.</h1>
-<p class="lead">Headshots, portraits, groups, events and graduations, shot with care and delivered fast.</p>
-<div class="row"><a class="btn" href="bookings.html">Book a session</a><a class="btn ghost" href="collections.html">View all collections</a></div>
-<div class="rail-head"><h2>Latest albums</h2><div class="arrows"><button id="prev" aria-label="Scroll albums left">&#8592;</button> <button id="next" aria-label="Scroll albums right">&#8594;</button></div></div>
-<div id="rail" class="rail" tabindex="0" aria-label="Photo albums, scroll sideways"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K.Tagged Photography Studio | Philadelphia</title>
+<meta name="theme-color" content="#10261E"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2310261E'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Georgia' font-style='italic'%3EKT%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Headshots, portraits, groups, events and graduation photography in Philadelphia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#10261E;--deep:#14392D;--green:#15803D;--green2:#166534;--sage:#DDEBE1;--mist:#F4F7F4;--line:#D5E2D8;--mut:#4B5F55;--ink:#10201A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--mist)}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.08;color:var(--forest)}
+h1{font-size:clamp(2.5rem,6vw,4.5rem)}h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}h3{font-size:1.2rem;letter-spacing:-.02em}
+p{margin:0}a{color:var(--green)}button{font:inherit;cursor:pointer}.mut{color:var(--mut)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:.6rem 1rem;z-index:99}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}.sec{padding:4.5rem 0}.alt{background:#fff}
+header{position:sticky;top:0;z-index:30;background:rgba(244,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--forest)}
+.mono{width:46px;height:46px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font:italic 600 1.35rem "Cormorant Garamond",serif}
+.brand b{display:block;letter-spacing:.16em;font-weight:800;line-height:1.1}.brand small{display:block;letter-spacing:.22em;font-size:.62rem;color:var(--mut)}
+nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:.5rem 1rem;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--forest);background:var(--sage)}nav a[aria-current]{background:var(--forest);color:#fff}
+.menu{display:none;background:none;border:1.5px solid var(--forest);color:var(--forest);border-radius:999px;padding:.45rem 1rem;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:999px;padding:.85rem 1.6rem;font-weight:600;text-decoration:none;background:var(--green);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:var(--green2);transform:translateY(-2px)}.btn.dark{background:var(--forest)}.btn.dark:hover{background:var(--deep)}
+.btn.line{background:#fff;color:var(--forest);border:1.5px solid #B9CDBE}.btn.line:hover{background:var(--sage)}.btn.sm{padding:.55rem 1.1rem;font-size:.92rem}
+@media(max-width:860px){.menu{display:block}header .btn{display:none}nav{display:none;position:absolute;left:0;right:0;top:76px;background:var(--mist);border-bottom:1px solid var(--line);padding:.6rem 1.25rem 1rem}nav.open{display:block}nav ul{flex-direction:column}}
+.page{display:none}.page.on{display:block}
+.hero{overflow:hidden;background:radial-gradient(900px 520px at 88% 8%,var(--sage),transparent 62%),var(--mist);padding:3.5rem 0 4.5rem}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+@media(max-width:900px){.hg{grid-template-columns:1fr;gap:2.5rem}}
+.badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1.1rem;font-size:.95rem;font-weight:500;color:#33493D;margin-bottom:1.5rem}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.hero h1 em{display:block;font:italic 600 1.12em/1 "Cormorant Garamond",serif;letter-spacing:-.01em;color:var(--green);margin-top:.05em}
+.hero .lead{font-size:1.2rem;color:var(--mut);max-width:30rem;margin:1.3rem 0 1.8rem}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}
+.stats{display:flex;gap:2.2rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2.2rem}
+.stats b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--forest)}.stats span{font-size:.9rem;color:var(--mut)}
+.copy>*{animation:up .8s both}.copy>:nth-child(2){animation-delay:.08s}.copy>:nth-child(3){animation-delay:.16s}.copy>:nth-child(4){animation-delay:.24s}.copy>:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.stage{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#1F6B3D,#10261E);box-shadow:0 30px 60px -28px rgba(16,38,30,.6);max-width:520px;margin-left:auto;width:100%}
+@media(max-width:900px){.stage{margin:0 auto}}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s}.slide.on{opacity:1}.slide img{width:100%;height:100%;object-fit:cover}
+.slide figcaption{position:absolute;inset:auto 0 0;padding:3rem 1.3rem 3.8rem;color:#fff;background:linear-gradient(transparent,rgba(16,38,30,.88));display:flex;justify-content:space-between;gap:.8rem;align-items:end}
+.slide figcaption span{background:rgba(255,255,255,.18);border-radius:999px;padding:.2rem .75rem;font-size:.85rem;white-space:nowrap}
+.ctl{position:absolute;left:1.1rem;right:1.1rem;bottom:.8rem;display:flex;align-items:center}
+.dot{width:34px;height:28px;border:0;background:none;padding:0;position:relative}
+.dot::after{content:"";position:absolute;left:3px;right:3px;top:11px;height:6px;border-radius:9px;background:rgba(255,255,255,.45)}.dot[aria-current=true]::after{background:#fff}
+.pause{margin-left:auto;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:999px;padding:.3rem .9rem;font-size:.85rem}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.arrows{display:flex;gap:.5rem}.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid #B9CDBE;background:#fff;color:var(--forest);font-size:1.2rem}.arrows button:hover{background:var(--forest);color:#fff}
+.rail{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem .2rem 1rem;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(80vw,290px);scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:inherit}
+.th{aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#2D7A4B,#0F3B26);position:relative}
+.th img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover .th img{transform:scale(1.05)}
+.th .n{position:absolute;top:.8rem;right:.8rem;background:rgba(255,255,255,.95);border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:700;color:var(--forest)}
+.card h3{margin-top:.8rem}.card p{color:var(--mut);font-size:.95rem}
+.bar{height:4px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:20%;background:var(--green);transition:width .15s}
+.pk{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:2rem}
+.pc{background:var(--mist);border:1px solid var(--line);border-radius:22px;padding:1.4rem;display:flex;flex-direction:column;gap:.35rem;transition:border-color .2s,transform .2s}.pc:hover{border-color:var(--green);transform:translateY(-3px)}
+.pr{font-size:2rem;font-weight:800;letter-spacing:-.03em;color:var(--green)}.pr small{font-size:.9rem;font-weight:500;color:var(--mut)}.pc .btn{margin-top:auto;align-self:flex-start}.pc p{font-size:.95rem;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem}.steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:#fff;margin-bottom:.6rem}
+.cta{background:var(--forest);color:#fff;text-align:center;padding:4rem 1.25rem}.cta h2{color:#fff;margin-bottom:.6rem}.cta p{color:#C9DCCF;margin-bottom:1.5rem}
+.top{padding:3rem 0 1rem}.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0}
+.chip{border:1.5px solid var(--deep);background:#fff;color:var(--deep);border-radius:999px;padding:.5rem 1.1rem;font-weight:500}.chip[aria-pressed=true]{background:var(--deep);color:#fff}
+.mas{columns:3 260px;column-gap:1rem;padding-bottom:4rem}
+.mas button{display:block;width:100%;margin:0 0 1rem;padding:0;border:0;border-radius:18px;overflow:hidden;position:relative;break-inside:avoid;background:linear-gradient(145deg,#2D7A4B,#0F3B26);min-height:180px}
+.mas img{width:100%;display:block}
+.mas span{position:absolute;inset:auto 0 0;padding:2rem .9rem .8rem;color:#fff;text-align:left;font-weight:600;background:linear-gradient(transparent,rgba(16,38,30,.85));opacity:0;transition:opacity .25s}
+.mas button:hover span,.mas button:focus-visible span{opacity:1}@media(hover:none){.mas span{opacity:1}}
+dialog{border:0;padding:0}dialog::backdrop{background:rgba(8,22,16,.92)}
+.lb{background:transparent;width:min(1000px,94vw);max-width:none;color:#fff;overflow:visible}
+.lb img{max-height:70vh;max-width:100%;display:block;margin:0 auto;border-radius:16px}
+.lb .bt{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;margin-top:1rem}.lb .btn{background:rgba(255,255,255,.15)}.lb .btn:hover{background:var(--green)}
+.up{border-radius:22px;padding:1.6rem;width:min(520px,94vw)}
+.f{margin-bottom:1rem}.f label,legend{display:block;font-weight:700;margin-bottom:.3rem;color:var(--forest)}
+.f input,.f select,.f textarea{width:100%;font:inherit;padding:.75rem .85rem;border:1.5px solid #9DB8A5;border-radius:12px;background:#fff;color:var(--ink)}
+fieldset{border:0;padding:0;margin:0 0 1.5rem}
+.bg{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:start;padding-bottom:4rem}@media(max-width:900px){.bg{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:1.6rem}.sticky{position:sticky;top:100px}
+.types{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.types label{position:relative;border:2px solid var(--line);border-radius:14px;padding:.8rem 1rem;cursor:pointer;margin:0;font-weight:500}.types input{position:absolute;opacity:0}
+.types label:has(input:checked){border-color:var(--green);background:var(--mist)}.types label:has(input:focus-visible){outline:3px solid var(--green);outline-offset:2px}.types small{display:block;color:var(--mut);font-weight:400}
+.fl{display:grid;gap:0 1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.x{display:none}.x.on{display:contents}
+#st{margin-top:1rem;font-weight:600}
+.sum big{display:block;font-size:2.4rem;font-weight:800;letter-spacing:-.03em;color:var(--green)}.sum li{margin:.3rem 0}.sum ul{padding-left:1.1rem;color:var(--mut)}
+footer{background:var(--forest);color:#C9DCCF;padding:2rem 0;text-align:center;font-size:.95rem}footer a{color:#A8D5B5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.02}
+h1{font-size:clamp(3rem,7vw,5.4rem)}h2{font-size:clamp(2.1rem,4vw,3.1rem)}h3{font-weight:600;letter-spacing:-.01em}
+.hero h1 em{font-weight:500;font-size:1em}.hero{background:linear-gradient(120deg,var(--mist) 55%,var(--sage))}
+nav ul{gap:1.6rem}nav a{padding:.4rem 0;border-radius:0;background:none!important;border-bottom:2px solid transparent}nav a[aria-current]{color:var(--forest);border-color:var(--green)}
+.btn,.menu{border-radius:10px}
+.badge{border:0;background:none;padding:0;border-radius:0;gap:.8rem;color:var(--mut)}.badge::before{content:"";width:38px;height:1px;background:var(--green)}.badge i{display:none}
+.stats{gap:2.6rem}.stats b{font:600 2.1rem/1 "Cormorant Garamond",serif;letter-spacing:0}
+.stage{border-radius:14px;box-shadow:0 24px 50px -30px rgba(16,38,30,.55)}.slide figcaption span,.pause{border-radius:6px}
+.th{border-radius:12px}.th .n{border-radius:6px}.pc,.box{border-radius:14px}.pc{background:var(--mist)}
+.pr{font:600 2.5rem/1 "Cormorant Garamond",serif;letter-spacing:0}.pr small{font:500 .9rem Inter}
+.steps b{display:block;width:auto;height:auto;background:none;color:var(--green);font:italic 600 2.4rem/1 "Cormorant Garamond",serif;margin-bottom:.3rem;border-radius:0}
+.chip,.arrows button,.types label,.f input,.f select,.f textarea{border-radius:8px}.mas button,.lb img{border-radius:10px}.up{border-radius:14px}
+.ab{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}@media(max-width:800px){.ab{grid-template-columns:1fr;gap:2rem}}
+.portrait{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,var(--deep),var(--forest));display:grid;place-items:center;color:#fff;font:italic 600 5rem "Cormorant Garamond",serif;max-width:420px;width:100%}.portrait img{width:100%;height:100%;object-fit:cover}
+.ab p{font-size:1.15rem;color:var(--mut);margin:1rem 0 1.6rem;max-width:34rem}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:1.1rem 0;font-weight:600;color:var(--forest);list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--green);font-size:1.4rem;line-height:1}details[open] summary::after{content:"\2212"}
+details p{padding:0 0 1.2rem;color:var(--mut);max-width:42rem}.faq{padding-bottom:4.5rem;max-width:760px}.faq h2{margin-bottom:1.2rem}
+footer{text-align:left;padding:3.5rem 0 1.5rem;font-size:.95rem}.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}@media(max-width:700px){.fg{grid-template-columns:1fr}}
+footer h3{color:#fff;font:600 1rem Inter;margin-bottom:.6rem}footer a{display:block;color:#A8D5B5;text-decoration:none;margin:.3rem 0}footer a:hover{text-decoration:underline}footer a[hidden]{display:none}
+.fb{display:block;color:#fff;letter-spacing:.16em;font-weight:800;margin-bottom:.4rem}.fine{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="#home"><span class="mono">KT</span><span><b>K.TAGGED</b><small>PHOTOGRAPHY STUDIO</small></span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="#home">Home</a></li><li><a href="#work">Selected Work</a></li><li><a href="#booking">Booking</a></li></ul></nav>
+<a class="btn dark" href="#booking">Book a Session</a>
+</div></header>
+<div id="main">
+
+<main id="home" class="page on">
+<section class="hero"><div class="wrap hg">
+<div class="copy">
+<p class="badge"><i></i>Kenneth Tong &bull; Philadelphia &amp; University City</p>
+<h1 tabindex="-1">Timeless light,<em>honest presence.</em></h1>
+<p class="lead">Headshots, portraits, groups, events and graduations. Simple to book, delivered in 48 hours.</p>
+<div class="row"><a class="btn dark" href="#booking">Reserve a Session</a><a class="btn line" href="#work">Browse Galleries &rarr;</a></div>
+<div class="stats"><div><b>48 hrs</b><span>Gallery delivery</span></div><div><b>5</b><span>Session types</span></div><div><b>From $50</b><span>Clear pricing</span></div></div>
+</div>
+<div class="stage" id="stage" role="group" aria-label="Featured photographs"></div>
 </div></section>
-<section class="block"><div class="wrap"><h2>Simple pricing</h2><p class="lead">Pick a session type to start your request. Every package includes edited, downloadable photos.</p><div id="prices" class="grid"></div></div></section>
-<section class="cta"><h2>Ready when you are.</h2><p>Tell me what you need and I will reply within 2 business days.</p><a class="btn" href="bookings.html">Request a booking</a></section>
+
+<section class="sec"><div class="wrap">
+<div class="head"><div><h2>Latest albums</h2><p class="mut">Slide through and open any album.</p></div>
+<div class="arrows"><button id="prev" aria-label="Scroll albums left">&larr;</button><button id="next" aria-label="Scroll albums right">&rarr;</button></div></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Photo albums, scroll sideways"></div>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+</div></section>
+
+<section class="sec"><div class="wrap ab"><div class="portrait" id="ap" role="img" aria-label="Portrait placeholder">KT</div>
+<div><h2>Photographs that look like you, on your best day.</h2><p>I'm Kenneth Tong, a photographer based in University City, Philadelphia. I work with professionals, graduates and organizations, using natural light and calm direction so sessions feel easy and the results feel honest.</p><a class="btn dark" href="#booking">Book a session</a></div></div></section>
+<section class="sec alt"><div class="wrap">
+<h2>Simple pricing</h2><p class="mut">Pick a session to start your request.</p>
+<div class="pk" id="pk"></div>
+<div class="steps"><div><b>1</b><h3>Request</h3><p class="mut">Choose a session and a date.</p></div><div><b>2</b><h3>Shoot</h3><p class="mut">Relaxed direction on campus or in the city.</p></div><div><b>3</b><h3>Receive</h3><p class="mut">Edited gallery within 48 hours.</p></div></div>
+</div></section>
+<section class="cta"><h2>Ready when you are.</h2><p>Tell me what you need. I reply within 2 business days.</p><a class="btn" href="#booking">Request a booking</a></section>
 </main>
-<footer><div class="wrap"><p>&copy; <span class="yr"></span> <span data-name>Your Name Photography</span> &middot; <a href="bookings.html">Book a session</a></p></div></footer><script src="data.js"></script><script src="script.js"></script></body></html>
+
+<main id="work" class="page"><div class="wrap">
+<div class="top head"><div><h1 tabindex="-1">Selected Work</h1><p class="mut" style="margin-top:.6rem">Filter by session type. Open any photo to view it large.</p></div>
+<button class="btn sm" id="addbtn">+ Add photos</button></div>
+<div class="chips" id="chips" role="group" aria-label="Filter by album"></div>
+<div class="mas" id="mas"></div>
+</div></main>
+
+<main id="booking" class="page"><div class="wrap">
+<div class="top"><h1 tabindex="-1">Book a session</h1><p class="mut" style="margin-top:.6rem">Choose a session, share a few details, and I will confirm within 2 business days.</p></div>
+<div class="bg">
+<form class="box" id="bf">
+<fieldset><legend>1. What do you need?</legend><div class="types" id="types"></div></fieldset>
+<fieldset><legend>2. Your details</legend><div class="fl">
+<div class="f"><label for="n">Full name</label><input id="n" name="name" autocomplete="name" required></div>
+<div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+<div class="f"><label for="p">Phone (optional)</label><input id="p" name="phone" type="tel" autocomplete="tel"></div>
+<div class="f"><label for="d">Preferred date</label><input id="d" name="date" type="date" required></div>
+<div class="x" data-for="headshots"><div class="f"><label for="u">Where will you use it?</label><select id="u" name="use"><option>LinkedIn / resume</option><option>Company website</option><option>Residency / school application</option><option>Acting / modeling</option><option>Other</option></select></div></div>
+<div class="x" data-for="portraits groups"><div class="f"><label for="pp">Number of people</label><input id="pp" name="people" type="number" min="1" value="1"></div></div>
+<div class="x" data-for="events"><div class="f"><label for="h">Hours of coverage</label><input id="h" name="hours" type="number" min="1" max="12" value="2"></div><div class="f"><label for="v">Venue</label><input id="v" name="venue"></div></div>
+<div class="x" data-for="graduation"><div class="f"><label for="s">School</label><input id="s" name="school"></div><div class="f"><label for="gd">Graduation date</label><input id="gd" name="graduation_date" type="date"></div></div>
+</div>
+<div class="f"><label for="m">Anything else I should know?</label><textarea id="m" name="message" rows="4"></textarea></div></fieldset>
+<button class="btn" type="submit">Send request</button><p id="st" role="status"></p>
+</form>
+<aside class="box sticky sum" id="sum" aria-live="polite"></aside>
+</div>
+<section class="faq"><h2>Questions</h2>
+<details><summary>How fast will I get my photos?</summary><p>Within 48 hours, in a private gallery where you can download full-resolution files.</p></details>
+<details><summary>What if it rains?</summary><p>Rescheduling for weather is free. I check the forecast the day before and we move to the next clear window.</p></details>
+<details><summary>Can I bring a second outfit or graduation stole?</summary><p>Yes. Every session of 45 minutes or longer has time for one outfit change.</p></details>
+<details><summary>Where do you shoot?</summary><p>Around University City, Rittenhouse Square, South Street Bridge and the Art Museum, or at your venue.</p></details>
+</section></div></main>
+</div>
+
+<footer><div class="wrap fg"><div><b class="fb">K.TAGGED</b><p>Photography Studio<br>Philadelphia &amp; University City</p></div>
+<div><h3>Explore</h3><a href="#home">Home</a><a href="#work">Selected Work</a><a href="#booking">Booking</a></div>
+<div><h3>Contact</h3><a id="mail" href="#">Email</a><a id="ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a><p>I reply within 2 business days.</p></div></div>
+<div class="wrap fine">&copy; <span id="yr"></span> K.Tagged Photography Studio. All rights reserved.</div></footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbi" alt=""><div class="bt"><div><b id="lbt"></b><br><span id="lbn"></span></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="lp">Previous</button><button class="btn sm" id="ln">Next</button><button class="btn sm" id="lbk">Book similar</button><button class="btn sm" id="lc">Close</button></div></div></dialog>
+
+<dialog class="up" id="up" aria-labelledby="uh"><form id="uf"><h2 id="uh" style="font-size:1.6rem;margin-bottom:.4rem">Add photos</h2>
+<p class="mut" style="font-size:.95rem;margin-bottom:1rem">Added photos are saved in this browser only, so you can preview your layout. To publish them, add the files to your repo (see the top of the script).</p>
+<div class="f"><label for="ua">Album</label><select id="ua"></select></div>
+<div class="f"><label for="uf2">Photos</label><input id="uf2" type="file" accept="image/*" multiple required></div>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn sm" type="submit">Add to album</button><button class="btn sm line" type="button" id="uc">Cancel</button><button class="btn sm line" type="button" id="ux">Remove added photos</button></div></form></dialog>
+
+<script>
+/* ============ EDIT THIS SECTION ============
+   PHOTOS: put image files in the images/ folder, then add a line like
+   {album:'headshots', title:'Spring headshot', note:'85mm f/1.4', src:'images/spring-1.jpg', featured:1}
+   (featured:1 shows the photo in the home page slideshow). The photos below are stock placeholders. */
+const EMAIL='hello@example.com';
+const FORM_ENDPOINT=''; // paste a Formspree URL here to receive requests by email
+const INSTAGRAM='';  // e.g. 'https://instagram.com/yourhandle' (link is hidden while empty)
+const ABOUT_PHOTO=''; // e.g. 'images/about.jpg' (portrait, about 1000x1250)
+const PACKAGES=[
+ {id:'headshots',name:'Headshots',price:50,time:'30 min',inc:'8 retouched photos',blurb:'LinkedIn, residency applications and team profiles.'},
+ {id:'portraits',name:'Portraits',price:80,time:'45 min',inc:'12 retouched photos',blurb:'Individuals, couples and families on location.'},
+ {id:'groups',name:'Groups',price:100,time:'45 min',inc:'Up to 6 people, 15 photos',blurb:'Teams, clubs and gatherings, posed and candid.'},
+ {id:'events',name:'Events',price:75,unit:'/hr',time:'Hourly',inc:'Full edited gallery',blurb:'Galas, panels, performances and athletics.'},
+ {id:'graduation',name:'Graduation',price:90,time:'45 min',inc:'12 retouched photos',blurb:'Cap-and-gown portraits and group celebrations.'}];
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=80`;
+const PHOTOS=[
+ {album:'graduation',title:'Locust Walk Commencement',note:'50mm f/1.2',src:U('1541339907198'),featured:1},
+ {album:'headshots',title:'Executive Portrait',note:'85mm f/1.4',src:U('1507003211169'),featured:1},
+ {album:'events',title:'Gala Evening',note:'24-70mm f/2.8',src:U('1511578314322'),featured:1},
+ {album:'portraits',title:'Golden Hour Portrait',note:'85mm f/1.4',src:U('1534528741775'),featured:1},
+ {album:'graduation',title:'Spring Graduates',note:'35mm f/1.4',src:U('1523050854058')},
+ {album:'headshots',title:'Corporate Headshot',note:'85mm f/1.8',src:U('1573496359142')},
+ {album:'events',title:'Track Invitational',note:'70-200mm f/2.8',src:U('1461896836934')},
+ {album:'groups',title:'Senior Class Group',note:'35mm f/1.4',src:U('1517486808906')},
+ {album:'events',title:'Symphony Night',note:'50mm f/1.2',src:U('1501281668745')}];
+/* ============ END EDIT SECTION ============ */
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pkg=id=>PACKAGES.find(p=>p.id===id)||PACKAGES[0];
+const money=p=>'$'+p.price+(p.unit?`<small>${p.unit}</small>`:'');
+const im=p=>`<img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy" onerror="this.remove()">`;
+const saved=()=>{try{return JSON.parse(localStorage.getItem('kt_photos')||'[]')}catch{return[]}};
+let photos=[...saved(),...PHOTOS],cur='all',list=[],li=0;
+
+/* routing */
+function route(){
+ const h=location.hash.slice(1),pg=['home','work','booking'].includes(h)?h:'home';
+ $$('.page').forEach(s=>s.classList.toggle('on',s.id===pg));
+ $$('nav a').forEach(a=>a.getAttribute('href')==='#'+pg?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');
+ scrollTo(0,0);$('#'+pg+' h1').focus({preventScroll:true});
+}
+addEventListener('hashchange',route);
+$('.menu').onclick=e=>{const o=$('#nav').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
+
+/* hero slideshow */
+let hi=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function hero(){
+ const f=photos.filter(p=>p.featured).slice(0,4),L=f.length?f:photos.slice(0,4);
+ $('#stage').innerHTML=L.map((p,i)=>`<figure class="slide${i?'':' on'}">${im(p)}<figcaption><b>${esc(p.title)}</b><span>${esc(p.note||pkg(p.album).name)}</span></figcaption></figure>`).join('')+
+ `<div class="ctl">${L.map((p,i)=>`<button class="dot" aria-label="Show photo ${i+1}" aria-current="${!i}"></button>`).join('')}<button class="pause">${auto?'Pause':'Play'}</button></div>`;
+ const go=i=>{hi=i;$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===i));$$('.dot').forEach((d,j)=>d.setAttribute('aria-current',j===i))};
+ $('#stage').onclick=e=>{const d=e.target.closest('.dot');if(d)go($$('.dot').indexOf(d));if(e.target.closest('.pause')){auto=!auto;e.target.textContent=auto?'Pause':'Play'}};
+ clearInterval(window.tm);window.tm=setInterval(()=>auto&&go((hi+1)%L.length),5500);
+}
+
+/* albums rail + packages */
+function home(){
+ $('#rail').innerHTML=PACKAGES.map(p=>{const ps=photos.filter(x=>x.album===p.id);return `<button class="card" data-a="${p.id}"><div class="th">${ps[0]?im(ps[0]):''}<span class="n">${ps.length} photos</span></div><h3>${p.name}</h3><p>${p.blurb}</p></button>`}).join('');
+ $('#pk').innerHTML=PACKAGES.map(p=>`<div class="pc"><h3>${p.name}</h3><div class="pr">${money(p)}</div><p><b>${p.time}</b> &bull; ${p.inc}</p><p>${p.blurb}</p><button class="btn sm" data-b="${p.id}">Book ${p.name.toLowerCase()}</button></div>`).join('');
+}
+const rail=$('#rail');
+$('#prev').onclick=()=>rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'});
+$('#next').onclick=()=>rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'});
+rail.onscroll=()=>{const m=rail.scrollWidth-rail.clientWidth;$('#prog').style.width=(20+(m?rail.scrollLeft/m*80:80))+'%'};
+rail.onclick=e=>{const c=e.target.closest('[data-a]');if(c){cur=c.dataset.a;work();location.hash='#work'}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)book(b.dataset.b)});
+
+/* selected work */
+function work(){
+ $('#chips').innerHTML=[{id:'all',name:'All'},...PACKAGES].map(p=>`<button class="chip" data-f="${p.id}" aria-pressed="${p.id===cur}">${p.name} (${p.id==='all'?photos.length:photos.filter(x=>x.album===p.id).length})</button>`).join('');
+ list=photos.filter(p=>cur==='all'||p.album===cur);
+ $('#mas').innerHTML=list.length?list.map((p,i)=>`<button data-i="${i}" aria-label="Open ${esc(p.title)}">${im(p)}<span>${esc(p.title)}</span></button>`).join(''):'<p class="mut">No photos in this album yet. Use Add photos to preview one.</p>';
+}
+$('#chips').onclick=e=>{const c=e.target.closest('[data-f]');if(c){cur=c.dataset.f;work()}};
+$('#mas').onclick=e=>{const b=e.target.closest('[data-i]');if(b)lb(+b.dataset.i)};
+function lb(i){li=(i+list.length)%list.length;const p=list[li];$('#lbi').src=p.src;$('#lbi').alt=p.title;$('#lbt').textContent=p.title;$('#lbn').textContent=`${pkg(p.album).name} \u2022 ${li+1} of ${list.length}`;if(!$('#lb').open)$('#lb').showModal()}
+$('#lp').onclick=()=>lb(li-1);$('#ln').onclick=()=>lb(li+1);$('#lc').onclick=()=>$('#lb').close();
+$('#lbk').onclick=()=>{$('#lb').close();book(list[li].album)};
+$('#lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lb(li-1);if(e.key==='ArrowRight')lb(li+1)});
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')e.target.close()});
+
+/* add photos (browser preview) */
+$('#ua').innerHTML=PACKAGES.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+$('#addbtn').onclick=()=>$('#up').showModal();$('#uc').onclick=()=>$('#up').close();
+$('#ux').onclick=()=>{localStorage.removeItem('kt_photos');photos=[...PHOTOS];$('#up').close();refresh()};
+const shrink=f=>createImageBitmap(f).then(b=>{const s=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)});
+$('#uf').onsubmit=async e=>{e.preventDefault();const a=$('#ua').value,add=[];
+ for(const f of $('#uf2').files)add.push({album:a,title:f.name.replace(/\.[^.]+$/,''),note:'Added',src:await shrink(f)});
+ try{localStorage.setItem('kt_photos',JSON.stringify([...add,...saved()]))}catch{alert('Browser storage is full. Remove added photos or add fewer.');return}
+ photos=[...add,...photos];cur=a;e.target.reset();$('#up').close();refresh()};
+
+/* booking */
+$('#types').innerHTML=PACKAGES.map((p,i)=>`<label><input type="radio" name="type" value="${p.id}"${i?'':' checked'}>${p.name}<small>${p.price?'$'+p.price+(p.unit||''):''} &bull; ${p.time}</small></label>`).join('');
+const bf=$('#bf');
+function sync(){
+ const p=pkg(bf.type.value),hrs=Math.max(1,+(bf.hours&&bf.hours.value)||1),tot=p.unit?p.price*hrs:p.price;
+ $$('.x').forEach(x=>x.classList.toggle('on',x.dataset.for.split(' ').includes(p.id)));
+ $('#sum').innerHTML=`<h3>${p.name}</h3><big>$${tot}</big><p class="mut">${p.unit?`${hrs} hr${hrs>1?'s':''} at $${p.price}/hr`:p.time}</p><ul><li>${p.inc}</li><li>48-hour gallery delivery</li><li>Private download link</li><li>No payment due today</li></ul>`;
+}
+bf.addEventListener('input',sync);
+function book(t){const r=bf.querySelector(`[value="${t}"]`);if(r)r.checked=true;sync();location.hash='#booking'}
+bf.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(bf)),st=$('#st');
+ if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(bf)});if(!r.ok)throw 0;bf.reset();sync();st.textContent='Thank you! Your request was sent. I will reply within 2 business days.'}catch{st.textContent='Something went wrong. Please email '+EMAIL+' directly.'}}
+ else{location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Booking request: '+pkg(d.type).name)}&body=${encodeURIComponent(Object.entries(d).filter(x=>x[1]).map(x=>x.join(': ')).join('\n'))}`;st.textContent='Your email app should open with your request. Press send to finish.'}};
+
+function refresh(){hero();home();work()}
+$('#yr').textContent=new Date().getFullYear();$('#mail').href='mailto:'+EMAIL;
+$('#d').min=new Date().toISOString().slice(0,10);
+$('#ig').hidden=!INSTAGRAM;if(INSTAGRAM)$('#ig').href=INSTAGRAM;if(ABOUT_PHOTO)$('#ap').innerHTML=`<img src="${esc(ABOUT_PHOTO)}" alt="Kenneth Tong">`;
+refresh();sync();route();
+</script>
+</body>
+</html>
