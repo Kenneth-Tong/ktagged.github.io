@@ -1,9 +1,40 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collections</title><meta name="description" content="Browse photography collections and events."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="index.html" data-name>Your Name Photography</a><button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="collections.html" aria-current="page">Collections</a></li><li><a href="bookings.html">Bookings</a></li></ul></nav></div></header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selected Work | K.Tagged Photography Studio</title>
+<meta name="theme-color" content="#10261E"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2310261E'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Georgia' font-style='italic'%3EKT%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Browse photography collections by session type.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="index.html"><span class="mono">KT</span><span><b>K.TAGGED</b><small>PHOTOGRAPHY STUDIO</small></span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="collections.html" aria-current="page">Selected Work</a></li><li><a href="bookings.html">Booking</a></li></ul></nav>
+<a class="btn dark" href="bookings.html">Book a Session</a>
+</div></header>
 <main id="main"><div class="wrap">
-<div class="page-head"><h1>Collections</h1><p class="lead">Browse recent events and sessions. Filter by type, then open an album.</p></div>
-<div id="chips" class="chips" role="group" aria-label="Filter collections"></div>
-<div id="cgrid" class="cgrid"></div></div></main>
-<dialog id="album" aria-labelledby="at"><div class="dhead"><h2 id="at"></h2><button class="x" id="close">Close</button></div><div class="dbody" id="ab"></div></dialog>
-<dialog id="lb" class="lb" aria-label="Photo viewer"><img id="lbimg" alt=""><div class="bar"><button class="x" id="lprev">Previous</button><span id="lbn"></span><button class="x" id="lnext">Next</button><button class="x" id="lclose">Close</button></div></dialog>
-<footer><div class="wrap"><p>&copy; <span class="yr"></span> <span data-name>Your Name Photography</span> &middot; <a href="bookings.html">Book a session</a></p></div></footer><script src="data.js"></script><script src="script.js"></script></body></html>
+<div class="top head"><div><h1>Selected Work</h1><p class="mut" style="margin-top:.6rem">Filter by session type. Open any photo to view it large.</p></div>
+<button class="btn sm" id="addbtn">+ Add photos</button></div>
+<div class="chips" id="chips" role="group" aria-label="Filter by album"></div>
+<div class="mas" id="mas"></div>
+</div></main>
+<footer><div class="wrap fg"><div><b class="fb">K.TAGGED</b><p>Photography Studio<br>Philadelphia &amp; University City</p></div>
+<div><h3>Explore</h3><a href="index.html">Home</a><a href="collections.html">Selected Work</a><a href="bookings.html">Booking</a></div>
+<div><h3>Contact</h3><a id="mail" href="#">Email</a><a id="ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a><p>I reply within 2 business days.</p></div></div>
+<div class="wrap fine">&copy; <span id="yr"></span> K.Tagged Photography Studio. All rights reserved.</div></footer>
+<dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbi" alt=""><div class="bt"><div><b id="lbt"></b><br><span id="lbn"></span></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="lp">Previous</button><button class="btn sm" id="ln">Next</button><button class="btn sm" id="lbk">Book similar</button><button class="btn sm" id="lc">Close</button></div></div></dialog>
+<dialog class="up" id="up" aria-labelledby="uh"><form id="uf"><h2 id="uh" style="font-size:1.6rem;margin-bottom:.4rem">Add photos</h2>
+<p class="mut" style="font-size:.95rem;margin-bottom:1rem">Added photos are saved in this browser only, so you can preview your layout. To publish them, add the files to your repo (see the top of the script).</p>
+<div class="f"><label for="ua">Album</label><select id="ua"></select></div>
+<div class="f"><label for="uf2">Photos</label><input id="uf2" type="file" accept="image/*" multiple required></div>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn sm" type="submit">Add to album</button><button class="btn sm line" type="button" id="uc">Cancel</button><button class="btn sm line" type="button" id="ux">Remove added photos</button></div></form></dialog>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
