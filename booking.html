@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book a headshot, portrait, group, event or graduation session with K.Tagged Photography Studio.">
+  <title>Booking & Inquiries | K.Tagged Photography Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark"><span class="brand-dot"></span> K.TAGGED</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" class="">Home</a>
+        <a href="selected-work.html" class="">Selected Work</a>
+        <a href="booking.html" class="active" aria-current="page">Booking</a>
+        <a href="booking.html" class="nav-cta">Inquire Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="container booking-grid">
+  <div class="booking-panel">
+    <span class="eyebrow">Session Details</span>
+    <h1 class="section-title" style="font-size: 2rem; margin-top: 12px;">Book Your Session</h1>
+    <p style="color: var(--muted); font-size: 0.92rem; margin-top: 8px;">Select a package, estimate your rate, and submit your preferred date and location. Turnaround is typically 3–5 business days via private high-resolution gallery.</p>
+
+    <div style="margin-top: 22px; padding: 16px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border);">
+      <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green-text);">Estimated Total</div>
+      <div id="booking-total" aria-live="polite" style="font-size: 1.35rem; font-weight: 800; margin-top: 4px;">$50 (30-min Individual Headshot)</div>
+    </div>
+
+    <div style="margin-top: 22px; display: grid; gap: 12px; font-size: 0.88rem; color: var(--muted);">
+      <div><strong style="color: var(--forest);">1. Inquiry &amp; Location Planning:</strong> Confirm lighting window and campus or studio spot.</div>
+      <div><strong style="color: var(--forest);">2. Guided Shoot:</strong> Relaxed posing direction and real-time image previews.</div>
+      <div><strong style="color: var(--forest);">3. Curated Delivery:</strong> Color-graded high-res downloads ready for web &amp; print.</div>
+    </div>
+  </div>
+
+  <div class="booking-panel">
+    <!-- Optional: Add your Formspree endpoint URL to data-formspree-endpoint="https://formspree.io/f/your_id" -->
+    <form id="ktagged-booking-form" method="POST" data-formspree-endpoint="">
+      <div class="form-group">
+        <label for="client-name">Full Name *</label>
+        <input id="client-name" name="name" type="text" class="form-control" placeholder="Alex Rivera" required>
+      </div>
+
+      <div class="form-group">
+        <label for="client-email">Email Address *</label>
+        <input id="client-email" name="email" type="email" class="form-control" placeholder="alex@upenn.edu" required>
+      </div>
+
+      <div class="form-group">
+        <label for="booking-package">Session Package *</label>
+        <select id="booking-package" name="package" class="form-control">
+          <option value="headshot">Individual Headshots — $50 (30 mins)</option>
+          <option value="group">Group &amp; Grad Portraits — $100 (45 mins)</option>
+          <option value="event">Campus &amp; Event Coverage — $75 / hr</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="hours-row" style="display: none;">
+        <label for="booking-hours">Estimated Event Hours</label>
+        <input id="booking-hours" name="hours" type="number" min="1" max="10" value="2" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="booking-date">Preferred Date &amp; Location *</label>
+        <input id="booking-date" name="date_location" type="text" class="form-control" placeholder="e.g., Friday Oct 16, 4:30 PM — Locust Walk" required>
+      </div>
+
+      <div class="form-group">
+        <label for="booking-notes">Project Notes / Outfit or Group Details</label>
+        <textarea id="booking-notes" name="notes" rows="3" class="form-control" placeholder="Share any inspiration, group size, or specific shot requests..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width: 100%;">Submit Booking Inquiry</button>
+
+      <div id="booking-confirmation" style="display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--sage); font-size: 0.86rem;"></div>
+    </form>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+      <span>&copy; 2026 K.Tagged Photography Studio · Philadelphia, PA</span>
+      <span>Portraits · Graduation · Events</span>
+    </div>
+  </footer>
+
+  <script src="assets/site-config.js"></script>
+  <script src="assets/gallery.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

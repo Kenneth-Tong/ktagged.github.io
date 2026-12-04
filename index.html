@@ -1,55 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Timeless light, honest presence. | K.Tagged Photography Studio</title>
-<meta name="theme-color" content="#10261E"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2310261E'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Georgia' font-style='italic'%3EKT%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Headshots, portraits, groups, events and graduation photography in Philadelphia.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="K.Tagged Photography Studio in Philadelphia: headshots, portraits, groups, events and graduation photography.">
+  <title>Home | K.Tagged Photography Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap">
-<a class="brand" href="index.html"><span class="mono">KT</span><span><b>K.TAGGED</b><small>PHOTOGRAPHY STUDIO</small></span></a>
-<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="collections.html">Selected Work</a></li><li><a href="bookings.html">Booking</a></li></ul></nav>
-<a class="btn dark" href="bookings.html">Book a Session</a>
-</div></header>
-<main id="main">
-<section class="hero"><div class="wrap hg">
-<div class="copy">
-<p class="badge"><i></i>Kenneth Tong &bull; Philadelphia &amp; University City</p>
-<h1>Timeless light,<em>honest presence.</em></h1>
-<p class="lead">Headshots, portraits, groups, events and graduations. Simple to book, delivered in 48 hours.</p>
-<div class="row"><a class="btn dark" href="bookings.html">Reserve a Session</a><a class="btn line" href="collections.html">Browse Galleries &rarr;</a></div>
-<div class="stats"><div><b>48 hrs</b><span>Gallery delivery</span></div><div><b>5</b><span>Session types</span></div><div><b>From $50</b><span>Clear pricing</span></div></div>
-</div>
-<div class="stage" id="stage" role="group" aria-label="Featured photographs"></div>
-</div></section>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark"><span class="brand-dot"></span> K.TAGGED</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="selected-work.html" class="">Selected Work</a>
+        <a href="booking.html" class="">Booking</a>
+        <a href="booking.html" class="nav-cta">Inquire Now</a>
+      </nav>
+    </div>
+  </header>
 
-<section class="sec"><div class="wrap">
-<div class="head"><div><h2>Latest albums</h2><p class="mut">Slide through and open any album.</p></div>
-<div class="arrows"><button id="prev" aria-label="Scroll albums left">&larr;</button><button id="next" aria-label="Scroll albums right">&rarr;</button></div></div>
-<div class="rail" id="rail" tabindex="0" aria-label="Photo albums, scroll sideways"></div>
-<div class="bar" aria-hidden="true"><i id="prog"></i></div>
-</div></section>
+  <main id="main">
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">K.Tagged Photography Studio · Philadelphia</span>
+      <h1 class="hero-title">Clean, natural portraits &amp; <em>timeless campus stories.</em></h1>
+      <p class="hero-subtitle">Editorial headshots, graduation milestones, and live event coverage crafted with crisp natural light and fast turnaround.</p>
+      <div class="hero-actions">
+        <a href="booking.html" class="btn-primary">Book a Session</a>
+        <a href="selected-work.html" class="btn-outline">Explore Selected Work</a>
+      </div>
+    </div>
+    <div class="hero-media" id="hero-media">
+      <div class="hero-card is-placeholder" aria-hidden="true"></div>
+      <div class="hero-card secondary is-placeholder" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
 
-<section class="sec"><div class="wrap ab"><div class="portrait" id="ap" role="img" aria-label="Portrait placeholder">KT</div>
-<div><h2>Photographs that look like you, on your best day.</h2><p>I'm Kenneth Tong, a photographer based in University City, Philadelphia. I work with professionals, graduates and organizations, using natural light and calm direction so sessions feel easy and the results feel honest.</p><a class="btn dark" href="bookings.html">Book a session</a></div></div></section>
-<section class="sec alt"><div class="wrap">
-<h2>Simple pricing</h2><p class="mut">Pick a session to start your request.</p>
-<div class="pk" id="pk"></div>
-<div class="steps"><div><b>1</b><h3>Request</h3><p class="mut">Choose a session and a date.</p></div><div><b>2</b><h3>Shoot</h3><p class="mut">Relaxed direction on campus or in the city.</p></div><div><b>3</b><h3>Receive</h3><p class="mut">Edited gallery within 48 hours.</p></div></div>
-</div></section>
-<section class="cta"><h2>Ready when you are.</h2><p>Tell me what you need. I reply within 2 business days.</p><a class="btn" href="bookings.html">Request a booking</a></section>
-</main>
-<footer><div class="wrap fg"><div><b class="fb">K.TAGGED</b><p>Photography Studio<br>Philadelphia &amp; University City</p></div>
-<div><h3>Explore</h3><a href="index.html">Home</a><a href="collections.html">Selected Work</a><a href="bookings.html">Booking</a></div>
-<div><h3>Contact</h3><a id="mail" href="#">Email</a><a id="ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a><p>I reply within 2 business days.</p></div></div>
-<div class="wrap fine">&copy; <span id="yr"></span> K.Tagged Photography Studio. All rights reserved.</div></footer>
-<script src="data.js"></script>
-<script src="script.js"></script>
+<section class="slider-section" data-slider-wrapper>
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <span class="eyebrow">Featured Collections</span>
+        <h2 class="section-title" style="margin-top: 10px;">Featured Albums</h2>
+      </div>
+      <div class="slider-controls">
+        <button type="button" class="slider-btn" data-slider-prev aria-label="Scroll left">&#8592;</button>
+        <button type="button" class="slider-btn" data-slider-next aria-label="Scroll right">&#8594;</button>
+        <a href="selected-work.html" class="btn-outline" style="padding: 9px 16px; font-size: 0.82rem;">All Albums</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="horizontal-track" id="album-track" tabindex="0" role="region" aria-label="Featured albums, scroll sideways">
+    <p class="loading-note">Loading albums&hellip;</p>
+  </div>
+</section>
+
+<section class="rates-section">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <span class="eyebrow">Booking Basics</span>
+        <h2 class="section-title" style="margin-top: 10px;">Transparent Session Packages</h2>
+      </div>
+      <a href="booking.html" class="btn-primary">Reserve Your Date</a>
+    </div>
+
+    <div class="rates-grid">
+      <div class="rate-card">
+        <div>
+          <span class="eyebrow">Solo Session</span>
+          <div class="rate-price">$50 <span>/ 30 min</span></div>
+          <p class="rate-desc" style="font-size: 0.88rem; color: var(--muted);">Ideal for LinkedIn, ERAS residency applications, and clean studio or outdoor portraits.</p>
+          <ul class="rate-list">
+            <li>&#10003; 30-minute guided portrait session</li>
+            <li>&#10003; 1 campus or studio location</li>
+            <li>&#10003; 5 high-resolution retouched edits</li>
+          </ul>
+        </div>
+        <a href="booking.html?pkg=headshot" class="btn-outline" style="width: 100%;">Select Individual</a>
+      </div>
+
+      <div class="rate-card featured">
+        <div>
+          <span class="eyebrow" style="background: rgba(255,255,255,0.12); color: #A7F3D0; border-color: rgba(255,255,255,0.2);">Most Popular</span>
+          <div class="rate-price">$100 <span>/ 45 min</span></div>
+          <p class="rate-desc" style="font-size: 0.88rem;">Designed for graduation groups, organizations, and multi-spot campus portraits.</p>
+          <ul class="rate-list">
+            <li>&#10003; 45-minute session (up to 5 people)</li>
+            <li>&#10003; Up to 2 nearby locations</li>
+            <li>&#10003; 12 high-resolution retouched edits</li>
+          </ul>
+        </div>
+        <a href="booking.html?pkg=group" class="btn-primary" style="width: 100%; background: var(--sage); color: var(--forest);">Select Group Session</a>
+      </div>
+
+      <div class="rate-card">
+        <div>
+          <span class="eyebrow">Full Coverage</span>
+          <div class="rate-price">$75 <span>/ hour</span></div>
+          <p class="rate-desc" style="font-size: 0.88rem; color: var(--muted);">Comprehensive candid and posed coverage for student formals, panels, and athletic events.</p>
+          <ul class="rate-list">
+            <li>&#10003; Unlimited candid &amp; group coverage</li>
+            <li>&#10003; Full curated online delivery gallery</li>
+            <li>&#10003; 48-hour priority highlight delivery</li>
+          </ul>
+        </div>
+        <a href="booking.html?pkg=event" class="btn-outline" style="width: 100%;">Select Event Coverage</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+      <span>&copy; 2026 K.Tagged Photography Studio · Philadelphia, PA</span>
+      <span>Portraits · Graduation · Events</span>
+    </div>
+  </footer>
+
+  <script src="assets/site-config.js"></script>
+  <script src="assets/gallery.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>

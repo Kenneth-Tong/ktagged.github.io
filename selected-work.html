@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selected work by K.Tagged Photography Studio: headshots, portraits, groups, events and graduation photos.">
+  <title>Selected Work | K.Tagged Photography Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark"><span class="brand-dot"></span> K.TAGGED</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" class="">Home</a>
+        <a href="selected-work.html" class="active" aria-current="page">Selected Work</a>
+        <a href="booking.html" class="">Booking</a>
+        <a href="booking.html" class="nav-cta">Inquire Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="container" style="padding-top: 40px;">
+  <span class="eyebrow">Portfolio</span>
+  <h1 class="section-title" style="font-size: 2.3rem; margin-top: 10px;">Selected Work</h1>
+  <p style="color: var(--muted); max-width: 560px; margin-top: 6px;">Browse by collection, or tap any photo to view it full size.</p>
+
+  <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter by collection"></div>
+
+  <div id="gallery-root" aria-busy="true">
+    <p class="loading-note">Loading photos&hellip;</p>
+    <noscript><p class="loading-note">Please enable JavaScript to view the gallery.</p></noscript>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+      <span>&copy; 2026 K.Tagged Photography Studio · Philadelphia, PA</span>
+      <span>Portraits · Graduation · Events</span>
+    </div>
+  </footer>
+
+<div id="studio-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <div class="lightbox-stage">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-meta"><span id="lightbox-caption"></span><span id="lightbox-count" class="lightbox-count"></span></div>
+  </div>
+  <button id="lightbox-close" type="button" class="lb-btn lb-close" aria-label="Close photo viewer">&#10005;</button>
+  <button id="lightbox-prev" type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8592;</button>
+  <button id="lightbox-next" type="button" class="lb-btn lb-next" aria-label="Next photo">&#8594;</button>
+</div>
+
+  <script src="assets/site-config.js"></script>
+  <script src="assets/gallery.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
